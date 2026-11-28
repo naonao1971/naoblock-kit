@@ -9,11 +9,12 @@
 | 演出 | `confetti(x, y, 枚数, 勢い)` 紙吹雪、`showCombo(el, n)`「◯コンボ！」、`popText(el, 文字)`、`flyHeart(盤面, onCatch)` 飛んでくる ♥ |
 | ♥ | `createHeartBonus({ total, area, placed, onCatch })` 前半・後半に 1 回ずつ ♥ を飛ばす。`catchHeart(のこり, 最大)` 取ったときの結果、`heartsText` |
 | PDF | `buildPdf(pages)` JPEG を 1 ページ 1 枚の A4 PDF に（外部ライブラリなし）、`dataUrlBytes` |
+| 新しい版のお知らせ | `showUpdateBar({ current, versionUrl, mount })` 新しい版があれば「🆕 新しい版があります［更新する］」を `mount` の先頭に出す。押すと js・css・json を取り直して再読み込み。版のファイルは `export const VERSION = '88';` の形、ページの版は `<html data-version="88">`。オフラインでは出さない |
 
 ## 使い方
 
 ```js
-import { sound, showCombo, createHeartBonus, catchHeart } from 'https://cdn.jsdelivr.net/gh/naonao1971/naoblock-kit@0.1.0/kit.js';
+import { sound, showCombo, createHeartBonus, catchHeart } from 'https://cdn.jsdelivr.net/gh/naonao1971/naoblock-kit@0.2.0/kit.js';
 
 let lives = 3, bonus = 0;
 const hearts = createHeartBonus({
@@ -33,6 +34,16 @@ showCombo(comboEl, combo);
 hearts.check(placedCount);
 // 完成・ゲームオーバー・やり直しのとき
 hearts.stop();
+```
+
+### 新しい版のお知らせ
+
+```js
+import { showUpdateBar } from 'https://cdn.jsdelivr.net/gh/naonao1971/naoblock-kit@0.2.0/kit.js';
+import { VERSION } from './version.js';
+
+// 最初の画面の先頭に出す（出す必要がなければ何もしない）
+showUpdateBar({ current: VERSION, versionUrl: 'src/version.js', mount: document.querySelector('#view-start') });
 ```
 
 ## 版の上げ方
