@@ -36,3 +36,29 @@ test('コンボの音は 12 回で 1 オクターブ上、そこで止まる', (
   assert.equal(Math.round(comboFreq(13)), 1040);
   assert.equal(comboFreq(30), comboFreq(13));
 });
+
+import { parseVersion, updateState, updateText } from '../src/update.js';
+
+test('版のファイルから番号を取り出す', () => {
+  assert.equal(parseVersion("export const VERSION = '88';"), '88');
+  assert.equal(parseVersion('// コメント\nexport const VERSION = "7";'), '7');
+  assert.equal(parseVersion('<html>404</html>'), null);
+  assert.equal(parseVersion(null), null);
+});
+
+test('新しい版があるときだけ・食い違っているときだけ出す', () => {
+  assert.deepEqual(updateState({ current: '88', page: '88', latest: '88' }), { show: false, kind: null, target: null });
+  assert.deepEqual(updateState({ current: '88', page: '88', latest: null }), { show: false, kind: null, target: null });
+  assert.deepEqual(updateState({ current: '88', page: '88', latest: '90' }), { show: true, kind: 'newer', target: '90' });
+  assert.deepEqual(updateState({ current: '88', page: '88', latest: '87' }), { show: false, kind: null, target: null });
+  assert.deepEqual(updateState({ current: '86', page: '88', latest: '88' }), { show: true, kind: 'mixed', target: '88' });
+  assert.deepEqual(updateState({ current: '88', page: '86', latest: null }), { show: true, kind: 'mixed', target: '88' });
+  assert.deepEqual(updateState({ current: '86', page: '88', latest: '90' }), { show: true, kind: 'newer', target: '90' });
+  assert.deepEqual(updateState({ current: '5', page: undefined, latest: '6' }), { show: true, kind: 'newer', target: '6' });
+});
+
+test('押したのにまだ古いときは案内を変える', () => {
+  assert.equal(updateText({ kind: 'newer', target: '90' }, null), '🆕 新しい版（v90）があります');
+  assert.equal(updateText({ kind: 'mixed', target: '88' }, ''), '🆕 古いファイルが混ざっています');
+  assert.match(updateText({ kind: 'newer', target: '90' }, '90'), /まだ届いていません/);
+});
