@@ -46,6 +46,19 @@ import { VERSION } from './version.js';
 showUpdateBar({ current: VERSION, versionUrl: 'src/version.js', mount: document.querySelector('#view-start') });
 ```
 
+## きまり：LINE友だち限定のログアウト（4つ共通）
+
+LINE友だち限定の中身を出すアプリは、ログアウトの形を次のとおりそろえます（2026-12-16 なおなお「LINE限定からのログアウトのUIは各機能なるべく合わせてもらいたい」。naoblock-builder Issue #112）。
+
+| | きまり |
+|---|---|
+| 置き場所 | 限定の中身の**いちばん上**（緑のボタンのすぐ下）に1行。中身が長くても、スクロールせずに見つかるように |
+| 文言 | 「LINE でログイン中です。ログアウト」。押せるのは「ログアウト」だけ（下線つきの文字リンクの見た目。緑のボタンにはしない） |
+| 押したら | 確認なしでログアウトし、その画面の**ログイン前**の表示（「LINE でログインして開く」）に戻す。「友だちと確かめられた」覚え書き（localStorage など）があれば一緒に消す |
+
+当てはまるアプリ：2D組立図（naoblock-builder B17）・3D組立図（naoblock-builder-3d B10）・LINE先行の入口（naoblock B34）・投稿サイト（naoblock-post B10）。
+部品はアプリごとにちがうので kit には入れず、形だけここで決めます。新しく LINE友だち限定を作るときも、この形にします。
+
 ## 版の上げ方
 
 1. `kit.js` の `KIT_VERSION` と `CHANGELOG.md` をそろえる
